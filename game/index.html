@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<meta name="description" content="Sealed-bid delivery-order duels between deterministic bots: live arena, move-by-move replay, round-robin leaderboard, version comparison and a developer page.">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span class="bm-a"></span><span class="bm-vs">VS</span><span class="bm-b"></span></div>
+    <div>
+      <h1>BotArena</h1>
+      <p class="tagline">Replayable sealed-bid duels for autonomous bots</p>
+    </div>
+  </div>
+  <div class="rules-strip" aria-label="Duel rules summary">
+    <span><strong>30</strong> orders · size <strong>1–5</strong> · ceiling <strong>8–28</strong> pts</span>
+    <span>capacity <strong>24</strong> each playing · cost <strong>3</strong>/unit</span>
+    <span>valid bid: <strong>cost &lt; bid ≤ ceiling</strong> · lowest wins · <strong>Seat A wins ties</strong></span>
+    <span>sequence played <strong>twice, seats swapped</strong> · higher total wins</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="BotArena screens">
+  <button role="tab" data-tab="arena" class="tab is-active" aria-selected="true">⚔ Arena · live duel</button>
+  <button role="tab" data-tab="replay" class="tab" aria-selected="false">↩ Replay</button>
+  <button role="tab" data-tab="leaderboard" class="tab" aria-selected="false">🏆 Leaderboard</button>
+  <button role="tab" data-tab="compare" class="tab" aria-selected="false">⇄ Version comparison</button>
+  <button role="tab" data-tab="dev" class="tab" aria-selected="false">&lt;/&gt; Developer</button>
+  <span class="tab-hint">keys: ← → step · space play/pause · 1–5 screens</span>
+</nav>
+
+<main id="app">
+  <section id="screen-arena" class="screen is-active" aria-label="Arena, live duel"></section>
+  <section id="screen-replay" class="screen" aria-label="Replay a finished duel"></section>
+  <section id="screen-leaderboard" class="screen" aria-label="Round-robin leaderboard"></section>
+  <section id="screen-compare" class="screen" aria-label="Version comparison"></section>
+  <section id="screen-dev" class="screen" aria-label="Developer page"></section>
+</main>
+
+<footer class="footer">
+  <span>Deterministic by design: same seed + same bots = identical duel log, every time.</span>
+  <span>Static app — no network, no build step. Open <code>game/index.html</code> and play.</span>
+</footer>
+
+<script src="./src/rng-and-hash.js"></script>
+<script src="./src/bot-interface.js"></script>
+<script src="./src/duel-engine.js"></script>
+<script src="./src/builtin-bots.js"></script>
+<script src="./src/duel-log-export-import.js"></script>
+<script src="./src/leaderboard-and-compare.js"></script>
+<script src="./src/charts.js"></script>
+<script src="./src/app-screens.js"></script>
+</body>
+</html>
